@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process'
 import { realpath } from 'node:fs/promises'
 import path from 'node:path'
+import { findGitExecutable, GitNotFoundError } from '@cellaxon/devpulse-statistics-core'
 import { LocalizedError } from './localized-error'
 
 export interface RepositoryContext {
@@ -14,6 +15,7 @@ export interface RepositoryContext {
 export async function resolveRepositoryContext(candidatePath: string): Promise<RepositoryContext> {
   const candidate = path.resolve(candidatePath)
   const isBare = await runGit(candidate, ['rev-parse', '--is-bare-repository']).catch((error) => {
+    if (error instanceof GitNotFoundError) throw new LocalizedError('Git was not found. Install Git and make sure it is available on PATH.')
     throw new LocalizedError('Git repository root could not be resolved for {path}: {message}', { path: candidate, message: messageOf(error) })
   })
   if (isBare === 'true') {
@@ -43,11 +45,11 @@ export function repositoryKey(rootPath: string): string {
   return process.platform === 'win32' ? normalized.toLocaleLowerCase('en-US') : normalized
 }
 
-function runGit(cwd: string, args: readonly string[]): Promise<string> {
+function runGit(rootPath: string, args: readonly string[]): Promise<string> {
   return new Promise((resolve, reject) => {
     execFile(
-      'git',
-      ['-C', cwd, ...args],
+      findGitExecutable(),
+      ['-C', rootPath, ...args],
       { encoding: 'utf8', maxBuffer: 1024 * 1024, windowsHide: true },
       (error, stdout, stderr) => {
         if (error) {

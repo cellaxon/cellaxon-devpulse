@@ -188,7 +188,8 @@ Open Settings (`Ctrl+,`) and search for *CELLAXON DevPulse*.
 ## Privacy
 
 - All analysis runs locally with Git commands. DevPulse needs no account or server and never sends repository data anywhere.
-- Full repository paths aren't shown in Repository Statistics.
+- Repository Statistics identifies repositories by name. The full path appears in the repository picker, the tooltip of a **DevPulse Cache** entry, some error messages, and the **DevPulse** output channel. After an export, the dashboard shows the full path of the saved file. Keep this in mind when you share your screen.
+- Exported reports don't contain the full repository path. The local cache stores it to identify each repository.
 - The cache doesn't store commit messages, per-file change history, or author email addresses.
 - Exported reports stay on your computer until you move or share them.
 - To remove stored data before uninstalling, run **Clear All Cache** from the title bar of the **DevPulse Cache** view.

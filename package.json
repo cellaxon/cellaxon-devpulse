@@ -2,7 +2,7 @@
   "name": "cellaxon-devpulse",
   "displayName": "CELLAXON DevPulse",
   "description": "%extension.description%",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "private": true,
   "publisher": "cellaxon",
   "license": "MIT",

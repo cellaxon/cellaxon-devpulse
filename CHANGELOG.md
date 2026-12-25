@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.8.1 - 2026-12-26
 
+- Security: on Windows, opening statistics for a repository in a trusted workspace could run a `git.exe` placed at the top of that repository instead of the installed Git. DevPulse now runs Git only by its full path from absolute `PATH` entries, on every platform.
+- Show a clear message when Git cannot be found.
+- Correct the privacy notes in the README and user guide: they now list where full paths appear on screen.
 - Change the license from proprietary terms to the MIT License.
 - Include `THIRD-PARTY-NOTICES.txt` with the licenses of the bundled libraries, icons, and fonts.
 - Publish the source code at [github.com/cellaxon/cellaxon-devpulse](https://github.com/cellaxon/cellaxon-devpulse) and link the repository and issue tracker from the extension.

@@ -1,7 +1,7 @@
 # DevPulse VS Code Extension Development Guide
 
-> 기준 버전: CELLAXON DevPulse 0.8.0
-> 마지막 검증: 2026-12-25, Windows x64
+> 기준 버전: CELLAXON DevPulse 0.8.1
+> 마지막 검증: 2026-12-26, Windows x64
 
 ## 1. 개발 기준선
 
@@ -72,6 +72,7 @@ scripts/                       benchmark, PDF fixture, release 검증
 장기 유지보수 계약:
 
 - Git과 filesystem 접근은 Extension Host에만 둔다.
+- Git은 `findGitExecutable`이 찾은 전체 경로로 실행하고 `cwd`를 넘기지 않는다. Windows는 이름만으로 실행하면 현재 폴더를 PATH보다 먼저 찾아 저장소 안의 `git.exe`를 실행할 수 있다.
 - 통계 코어는 VS Code와 React를 import하지 않는다.
 - UI-only 모드·작업자·시간 단위 전환은 보유한 cube를 투영하고 Git을 재실행하지 않는다.
 - Webview message는 version과 payload를 경계에서 검증한다.

@@ -1,32 +1,9 @@
-# React + TypeScript + Vite
+# DevPulse webview
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The React dashboard shown in the Repository Statistics panel.
 
-Currently, two official plugins are available:
+- It has no access to Git or the file system. Data arrives from the extension host as versioned messages defined in `packages/dashboard-contract`.
+- Text is translated with the English sentence as the key (`src/localization.tsx`).
+- `src/demo-state.ts` holds made-up data for tests and the Vite development server.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Run commands from the repository root: `npm run build:webview` builds to `dist/webview`, and `npm test` includes the component tests. See the [development guide](../docs/guide/VSCODE-EXTENSION-DEVELOPMENT.md).

@@ -1,5 +1,6 @@
 {
   "DevPulse needs a trusted workspace before it can run local Git analysis.": "DevPulse necesita un área de trabajo de confianza para ejecutar el análisis local de Git.",
+  "Git was not found. Install Git and make sure it is available on PATH.": "No se encontró Git. Instala Git y comprueba que esté disponible en el PATH.",
   "Unknown repository error.": "Error de repositorio desconocido.",
   "Show Output": "Mostrar salida",
   "The contributor groups belong to a different repository.": "El árbol de participantes pertenece a otro repositorio.",

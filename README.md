@@ -51,7 +51,8 @@ For step-by-step instructions with screenshots, see the [DevPulse user guide](ht
 ## Privacy and local data
 
 - Repository analysis is processed locally. DevPulse does not upload analyzed repository data.
-- Full repository paths are kept out of the visual interface.
+- Repository Statistics identifies repositories by name. The full path appears on your screen in the repository picker, the tooltip of a DevPulse Cache entry, some error messages, and the DevPulse output log. After an export, the dashboard shows the full path of the saved file.
+- Markdown, CSV, and PDF reports do not contain the full repository path. The local cache stores it to identify each repository.
 - Exports remain local until you move or share them. Markdown and CSV exports include directory names from the repository, so review them before sharing.
 - To remove stored Git-analysis snapshots, run **Clear All Cache** from the DevPulse Cache view before uninstalling the extension. Visual Studio Code and operating-system backup retention are outside DevPulse control.
 

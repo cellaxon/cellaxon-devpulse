@@ -1,8 +1,8 @@
 # DevPulse VSIX 생성 및 배포 가이드
 
 > 대상: CELLAXON DevPulse 유지보수자
-> 기준 버전: 0.8.0
-> 최종 검증: 2026-12-25, Windows x64
+> 기준 버전: 0.8.1
+> 최종 검증: 2026-12-26, Windows x64
 
 이 문서는 설치 가능한 VSIX를 생성해 로컬에 설치하고 배포하는 운영 절차를 설명한다. 릴리스 정책, 버전 변경, Marketplace 승인 기준의 상세 배경은 [`RELEASE.md`](RELEASE.md)를 따른다.
 

@@ -1,4 +1,5 @@
 export { authorIdFromEmail } from './author'
+export { GitNotFoundError, findGitExecutable } from './git-executable'
 export { GitLogStreamParser, parseGitLog } from './git-log-parser'
 export { isCalendarPeriodPreset, resolveCalendarPeriod } from './calendar-period'
 export type { CalendarPeriodPreset, CalendarPeriodRange } from './calendar-period'

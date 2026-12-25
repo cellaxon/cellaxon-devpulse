@@ -1,5 +1,6 @@
 {
   "DevPulse needs a trusted workspace before it can run local Git analysis.": "DevPulse 需要受信任的工作区才能运行本地 Git 分析。",
+  "Git was not found. Install Git and make sure it is available on PATH.": "找不到 Git。请安装 Git，并确保已将其添加到 PATH。",
   "Unknown repository error.": "未知的仓库错误。",
   "Show Output": "显示输出",
   "The contributor groups belong to a different repository.": "参与者树属于其他仓库。",

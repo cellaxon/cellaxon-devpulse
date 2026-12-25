@@ -1,5 +1,6 @@
 {
   "DevPulse needs a trusted workspace before it can run local Git analysis.": "DevPulse 需要受信任的工作區才能執行本機 Git 分析。",
+  "Git was not found. Install Git and make sure it is available on PATH.": "找不到 Git。請安裝 Git，並確認已將其加入 PATH。",
   "Unknown repository error.": "未知的儲存庫錯誤。",
   "Show Output": "顯示輸出",
   "The contributor groups belong to a different repository.": "參與者樹屬於其他儲存庫。",

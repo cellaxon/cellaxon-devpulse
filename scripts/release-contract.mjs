@@ -8,7 +8,7 @@ const manifest = JSON.parse(await readFile(resolve(root, 'package.json'), 'utf8'
 const final = process.argv.includes('--final')
 const git = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8', shell: false })
 const gitCommit = git.status === 0 ? git.stdout.trim() : 'unknown'
-const targetVersion = '0.8.0'
+const targetVersion = '0.8.1'
 
 assert(/^\d+\.\d+\.\d+$/u.test(manifest.version), 'Extension version must use three-part SemVer.')
 assert(gitCommit === 'unknown' || /^[a-f0-9]{40}$/u.test(gitCommit), 'Git revision is not a full object ID.')

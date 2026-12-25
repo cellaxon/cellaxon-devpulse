@@ -7,6 +7,7 @@ import type { Readable } from 'node:stream'
 import { GitLogStreamParser } from './git-log-parser'
 import type { AnalysisOptions, AnalysisSnapshot, GitAuthor, GitAuthorAlias } from './types'
 import { authorIdFromEmail } from './author'
+import { findGitExecutable } from './git-executable'
 import { createPathExcluder } from './path-filter'
 
 const logFormat = '%x1e%H%x00%P%x00%aN%x00%aE%x00%an%x00%ae%x00%at%x00%ai%x00'
@@ -138,14 +139,14 @@ export function selectAuthoredCommits(
 }
 
 function runGitStream(
-  cwd: string,
+  rootPath: string,
   args: readonly string[],
   parser: GitLogStreamParser,
   timeoutMs: number | undefined,
   signal?: AbortSignal,
 ): Promise<ReturnType<GitLogStreamParser['finish']>> {
   return new Promise((resolve, reject) => {
-    const child = spawnGit(cwd, args)
+    const child = spawnGit(rootPath, args)
     let stderr = ''
     let parserError: Error | undefined
     child.stdout.setEncoding('utf8')
@@ -176,13 +177,13 @@ function runGitStream(
 }
 
 function runGitText(
-  cwd: string,
+  rootPath: string,
   args: readonly string[],
   timeoutMs = 30_000,
   signal?: AbortSignal,
 ): Promise<string> {
   return new Promise((resolve, reject) => {
-    const child = spawnGit(cwd, args)
+    const child = spawnGit(rootPath, args)
     let stdout = ''
     let stderr = ''
     child.stdout.setEncoding('utf8')
@@ -258,9 +259,9 @@ function attachLifecycle<T>(
   }
 }
 
-function spawnGit(cwd: string, args: readonly string[]): GitChildProcess {
-  return spawn('git', ['-C', cwd, ...args], {
-    cwd,
+function spawnGit(rootPath: string, args: readonly string[]): GitChildProcess {
+  // No `cwd`: Git gets the repository through -C, see findGitExecutable.
+  return spawn(findGitExecutable(), ['-C', rootPath, ...args], {
     env: { ...process.env, LC_ALL: 'C.UTF-8' },
     shell: false,
     stdio: ['ignore', 'pipe', 'pipe'],

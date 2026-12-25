@@ -1,5 +1,6 @@
 {
   "DevPulse needs a trusted workspace before it can run local Git analysis.": "ローカル Git 分析を実行するには、ワークスペースを信頼する必要があります。",
+  "Git was not found. Install Git and make sure it is available on PATH.": "Git が見つかりません。Git をインストールし、PATH に追加されていることを確認してください。",
   "Unknown repository error.": "不明なリポジトリエラーです。",
   "Show Output": "出力を表示",
   "The contributor groups belong to a different repository.": "参加者ツリーは別のリポジトリに属しています。",
