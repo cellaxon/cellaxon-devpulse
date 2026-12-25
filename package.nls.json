@@ -1,0 +1,17 @@
+{
+  "extension.description": "Visualize and compare Git activity locally by contributor and time range—without uploading repository data.",
+  "capabilities.untrusted.description": "Git analysis is disabled until the workspace is trusted.",
+  "command.openStatistics": "DevPulse: Open Repository Statistics",
+  "command.refreshCache": "Refresh Cache List",
+  "command.pruneCache": "Prune Old Cache",
+  "command.clearCache": "Clear All Cache",
+  "command.deleteRepositoryCache": "Delete Repository Cache",
+  "command.openCacheLocation": "Open Cache Location",
+  "view.cache.name": "DevPulse Cache",
+  "view.cache.welcome": "Local SQLite caches for analyzed repositories appear here.\n[Open Repository Statistics](command:cellaxonDevPulse.openRepositoryStatistics)",
+  "config.cache.enabled": "Store Git analysis snapshots in the local SQLite cache to avoid repeated analysis. A window reload is required after changing this setting.",
+  "config.cache.autoPrune": "Automatically remove old and least-recently-used cache snapshots when DevPulse activates.",
+  "config.cache.maxAgeDays": "Delete cache snapshots that have not been used for this many days.",
+  "config.cache.maxSizeMb": "Maximum compressed payload size for the local SQLite cache. Least recently used snapshots are removed first.",
+  "config.analysis.excludePatterns": "Repository-relative glob patterns excluded from line and file statistics. Commits that only touch excluded files are still counted. Supports `**`, `*`, and `?`; for example, `**/dist/**`."
+}

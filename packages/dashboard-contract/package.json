@@ -1,0 +1,16 @@
+{
+  "name": "@cellaxon/devpulse-dashboard-contract",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@cellaxon/devpulse-statistics-core": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.2"
+  }
+}

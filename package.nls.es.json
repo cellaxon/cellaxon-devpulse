@@ -1,0 +1,17 @@
+{
+  "extension.description": "Visualiza y compara localmente la actividad de Git por participante y periodo, sin subir datos del repositorio.",
+  "capabilities.untrusted.description": "El análisis de Git está deshabilitado hasta que se confíe en el área de trabajo.",
+  "command.openStatistics": "DevPulse: Abrir estadísticas del repositorio",
+  "command.refreshCache": "Actualizar lista de caché",
+  "command.pruneCache": "Depurar caché antigua",
+  "command.clearCache": "Borrar toda la caché",
+  "command.deleteRepositoryCache": "Eliminar caché del repositorio",
+  "command.openCacheLocation": "Abrir ubicación de la caché",
+  "view.cache.name": "Caché de DevPulse",
+  "view.cache.welcome": "Las cachés SQLite locales de los repositorios analizados aparecen aquí.\n[Abrir estadísticas del repositorio](command:cellaxonDevPulse.openRepositoryStatistics)",
+  "config.cache.enabled": "Guarda instantáneas del análisis de Git en la caché SQLite local para evitar análisis repetidos. Es necesario volver a cargar la ventana después de cambiar esta opción.",
+  "config.cache.autoPrune": "Elimina automáticamente las instantáneas antiguas y menos utilizadas cuando se activa DevPulse.",
+  "config.cache.maxAgeDays": "Elimina las instantáneas de caché que no se hayan usado durante este número de días.",
+  "config.cache.maxSizeMb": "Tamaño máximo de los datos comprimidos de la caché SQLite local. Primero se eliminan las instantáneas menos recientes.",
+  "config.analysis.excludePatterns": "Patrones glob relativos al repositorio que se excluyen de las estadísticas de líneas y archivos. Los commits que solo modifican archivos excluidos se siguen contando. Admite `**`, `*` y `?`; por ejemplo, `**/dist/**`."
+}

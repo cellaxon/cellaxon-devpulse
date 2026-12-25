@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  color: var(--vscode-foreground, CanvasText);
+  background: var(--vscode-editor-background, Canvas);
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.surface-loading {
+  align-items: center;
+  color: var(--vscode-descriptionForeground, #95a7b8);
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}

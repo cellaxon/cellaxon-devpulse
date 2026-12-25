@@ -1,0 +1,17 @@
+{
+  "extension.description": "無須上傳儲存庫資料，即可在本機依參與者與時間範圍視覺化並比較 Git 活動。",
+  "capabilities.untrusted.description": "在信任工作區之前，Git 分析將停用。",
+  "command.openStatistics": "DevPulse: 開啟儲存庫統計",
+  "command.refreshCache": "重新整理快取清單",
+  "command.pruneCache": "清理舊快取",
+  "command.clearCache": "清除所有快取",
+  "command.deleteRepositoryCache": "刪除儲存庫快取",
+  "command.openCacheLocation": "開啟快取位置",
+  "view.cache.name": "DevPulse 快取",
+  "view.cache.welcome": "已分析儲存庫的本機 SQLite 快取將顯示在這裡。\n[開啟儲存庫統計](command:cellaxonDevPulse.openRepositoryStatistics)",
+  "config.cache.enabled": "將 Git 分析快照儲存在本機 SQLite 快取中，以減少重複分析。變更此設定後需要重新載入視窗。",
+  "config.cache.autoPrune": "DevPulse 啟用時，自動刪除過期及最近最少使用的快取快照。",
+  "config.cache.maxAgeDays": "刪除在指定天數內未使用的快取快照。",
+  "config.cache.maxSizeMb": "本機 SQLite 快取的壓縮資料最大容量。優先刪除最久未使用的快照。",
+  "config.analysis.excludePatterns": "從行數與檔案統計中排除的儲存庫相對 glob 模式。僅修改被排除檔案的提交仍計入提交數。支援 `**`、`*` 與 `?`，例如 `**/dist/**`。"
+}

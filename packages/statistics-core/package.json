@@ -1,0 +1,24 @@
+{
+  "name": "@cellaxon/devpulse-statistics-core",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./breakdown-summary": "./src/breakdown-summary.ts",
+    "./calendar-period": "./src/calendar-period.ts",
+    "./types": "./src/types.ts",
+    "./weekday-hour-matrix": "./src/weekday-hour-matrix.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "0.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.2",
+    "typescript": "6.0.2"
+  }
+}

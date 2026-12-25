@@ -1,0 +1,12 @@
+/node_modules
+/webview/node_modules
+/dist
+/coverage
+/.vite
+/.playwright-cli
+/.vscode-test
+/output
+/tmp
+*.tsbuildinfo
+*.vsix
+/.capture

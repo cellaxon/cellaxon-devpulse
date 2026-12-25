@@ -1,0 +1,17 @@
+{
+  "extension.description": "无需上传仓库数据，即可在本地按参与者和时间范围可视化并比较 Git 活动。",
+  "capabilities.untrusted.description": "在信任工作区之前，Git 分析将被禁用。",
+  "command.openStatistics": "DevPulse: 打开仓库统计",
+  "command.refreshCache": "刷新缓存列表",
+  "command.pruneCache": "清理旧缓存",
+  "command.clearCache": "清除所有缓存",
+  "command.deleteRepositoryCache": "删除仓库缓存",
+  "command.openCacheLocation": "打开缓存位置",
+  "view.cache.name": "DevPulse 缓存",
+  "view.cache.welcome": "已分析仓库的本地 SQLite 缓存将显示在这里。\n[打开仓库统计](command:cellaxonDevPulse.openRepositoryStatistics)",
+  "config.cache.enabled": "将 Git 分析快照存储在本地 SQLite 缓存中，以减少重复分析。更改此设置后需要重新加载窗口。",
+  "config.cache.autoPrune": "DevPulse 激活时，自动删除过期及最近最少使用的缓存快照。",
+  "config.cache.maxAgeDays": "删除在指定天数内未使用的缓存快照。",
+  "config.cache.maxSizeMb": "本地 SQLite 缓存的压缩数据最大容量。优先删除最久未使用的快照。",
+  "config.analysis.excludePatterns": "从行数和文件统计中排除的仓库相对 glob 模式。仅修改被排除文件的提交仍计入提交数。支持 `**`、`*` 和 `?`，例如 `**/dist/**`。"
+}

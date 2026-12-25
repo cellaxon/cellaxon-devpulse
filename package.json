@@ -1,0 +1,253 @@
+{
+  "name": "cellaxon-devpulse",
+  "displayName": "CELLAXON DevPulse",
+  "description": "%extension.description%",
+  "version": "0.8.0",
+  "private": true,
+  "publisher": "cellaxon",
+  "license": "MIT",
+  "homepage": "https://cellaxon.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cellaxon/cellaxon-devpulse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cellaxon/cellaxon-devpulse/issues"
+  },
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#172554",
+    "theme": "dark"
+  },
+  "keywords": [
+    "git",
+    "git-history",
+    "contributors",
+    "statistics",
+    "source-control",
+    "analytics",
+    "reports",
+    "privacy"
+  ],
+  "main": "./dist/extension/extension.cjs",
+  "l10n": "./l10n",
+  "activationEvents": [],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "%capabilities.untrusted.description%"
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "cellaxonDevPulse.openRepositoryStatistics",
+        "title": "%command.openStatistics%",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "cellaxonDevPulse.refreshCache",
+        "title": "%command.refreshCache%",
+        "category": "DevPulse",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "cellaxonDevPulse.pruneCache",
+        "title": "%command.pruneCache%",
+        "category": "DevPulse",
+        "icon": "$(history)"
+      },
+      {
+        "command": "cellaxonDevPulse.clearCache",
+        "title": "%command.clearCache%",
+        "category": "DevPulse",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "cellaxonDevPulse.deleteRepositoryCache",
+        "title": "%command.deleteRepositoryCache%",
+        "category": "DevPulse",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "cellaxonDevPulse.openCacheLocation",
+        "title": "%command.openCacheLocation%",
+        "category": "DevPulse",
+        "icon": "$(folder-opened)"
+      }
+    ],
+    "views": {
+      "scm": [
+        {
+          "id": "cellaxonDevPulse.cache",
+          "name": "%view.cache.name%",
+          "contextualTitle": "%view.cache.name%"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "cellaxonDevPulse.cache",
+        "contents": "%view.cache.welcome%"
+      }
+    ],
+    "configuration": {
+      "title": "CELLAXON DevPulse",
+      "properties": {
+        "cellaxonDevPulse.cache.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.cache.enabled%"
+        },
+        "cellaxonDevPulse.cache.autoPrune": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.cache.autoPrune%"
+        },
+        "cellaxonDevPulse.cache.maxAgeDays": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 3650,
+          "description": "%config.cache.maxAgeDays%"
+        },
+        "cellaxonDevPulse.cache.maxSizeMb": {
+          "type": "number",
+          "default": 512,
+          "minimum": 32,
+          "maximum": 8192,
+          "description": "%config.cache.maxSizeMb%"
+        },
+        "cellaxonDevPulse.analysis.excludePatterns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 50,
+          "uniqueItems": true,
+          "default": [
+            "**/package-lock.json",
+            "**/pnpm-lock.yaml",
+            "**/yarn.lock",
+            "**/dist/**",
+            "**/build/**"
+          ],
+          "markdownDescription": "%config.analysis.excludePatterns%"
+        }
+      }
+    },
+    "menus": {
+      "scm/repository": [
+        {
+          "command": "cellaxonDevPulse.openRepositoryStatistics",
+          "when": "scmProvider == git",
+          "group": "inline@10"
+        }
+      ],
+      "scm/sourceControl": [
+        {
+          "command": "cellaxonDevPulse.openRepositoryStatistics",
+          "when": "scmProvider == git",
+          "group": "1_devpulse@10"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "cellaxonDevPulse.refreshCache",
+          "when": "view == cellaxonDevPulse.cache",
+          "group": "navigation@10"
+        },
+        {
+          "command": "cellaxonDevPulse.pruneCache",
+          "when": "view == cellaxonDevPulse.cache",
+          "group": "navigation@20"
+        },
+        {
+          "command": "cellaxonDevPulse.clearCache",
+          "when": "view == cellaxonDevPulse.cache",
+          "group": "navigation@30"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "cellaxonDevPulse.deleteRepositoryCache",
+          "when": "view == cellaxonDevPulse.cache && viewItem == devpulseCacheRepository",
+          "group": "inline@10"
+        },
+        {
+          "command": "cellaxonDevPulse.openCacheLocation",
+          "when": "view == cellaxonDevPulse.cache && viewItem == devpulseCacheRepository",
+          "group": "navigation@20"
+        }
+      ]
+    }
+  },
+  "workspaces": [
+    "webview",
+    "packages/*"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build:webview": "npm run build -w @cellaxon/devpulse-webview",
+    "build:extension": "node esbuild.mjs",
+    "build": "npm run clean && npm run build:webview && npm run build:extension",
+    "watch:webview": "npm run dev -w @cellaxon/devpulse-webview",
+    "watch:extension": "node esbuild.mjs --watch",
+    "dev": "concurrently -k -n webview,extension \"npm:watch:webview\" \"npm:watch:extension\"",
+    "lint": "oxlint src packages scripts test webview/src",
+    "typecheck": "tsc -p tsconfig.extension.json --noEmit && npm run typecheck -w @cellaxon/devpulse-statistics-core && npm run typecheck -w @cellaxon/devpulse-dashboard-contract && npm run typecheck -w @cellaxon/devpulse-webview",
+    "test": "vitest run --passWithNoTests",
+    "test:extension": "node scripts/run-extension-smoke.mjs",
+    "benchmark": "tsx scripts/benchmark-statistics.ts",
+    "benchmark:release": "node scripts/benchmark-release.mjs",
+    "package": "npm run build && node scripts/package-extension.mjs",
+    "notices": "node scripts/generate-third-party-notices.mjs",
+    "notices:check": "node scripts/generate-third-party-notices.mjs --check",
+    "release:verify": "npm run notices:check && node scripts/release-verify.mjs",
+    "release:contract": "node scripts/release-contract.mjs",
+    "release:gate": "node scripts/release-contract.mjs --final && node scripts/release-gate.mjs",
+    "verify:trust": "node scripts/verify-trust.mjs",
+    "smoke:vsix": "node scripts/fresh-vsix-smoke.mjs",
+    "release:evidence": "node scripts/release-evidence.mjs",
+    "guide:capture": "pwsh -NoProfile -File scripts/guide/capture.ps1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "@types/node": "24.13.2",
+    "@types/vscode": "1.106.0",
+    "@vscode/test-electron": "3.0.0",
+    "@vscode/vsce": "3.9.2",
+    "concurrently": "10.0.4",
+    "esbuild": "0.28.1",
+    "fast-check": "4.9.0",
+    "jsdom": "29.1.1",
+    "noto-fontface-cjk-jp": "1.0.2",
+    "oxlint": "1.74.0",
+    "pretendard-gov": "1.3.9",
+    "rimraf": "6.1.3",
+    "tsx": "4.23.1",
+    "typescript": "6.0.2",
+    "vitest": "4.1.10"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
+    "pdf-lib": "1.17.1"
+  }
+}

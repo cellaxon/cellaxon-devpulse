@@ -1,0 +1,17 @@
+{
+  "extension.description": "リポジトリデータをアップロードせず、コントリビューターと期間別の Git アクティビティをローカルで可視化・比較します。",
+  "capabilities.untrusted.description": "ワークスペースが信頼されるまで Git 分析は無効です。",
+  "command.openStatistics": "DevPulse: リポジトリ統計を開く",
+  "command.refreshCache": "キャッシュ一覧を更新",
+  "command.pruneCache": "古いキャッシュを整理",
+  "command.clearCache": "すべてのキャッシュを削除",
+  "command.deleteRepositoryCache": "リポジトリのキャッシュを削除",
+  "command.openCacheLocation": "キャッシュの場所を開く",
+  "view.cache.name": "DevPulse キャッシュ",
+  "view.cache.welcome": "分析したリポジトリのローカル SQLite キャッシュがここに表示されます。\n[リポジトリ統計を開く](command:cellaxonDevPulse.openRepositoryStatistics)",
+  "config.cache.enabled": "繰り返し分析を減らすため、Git 分析スナップショットをローカル SQLite キャッシュに保存します。この設定を変更した後はウィンドウの再読み込みが必要です。",
+  "config.cache.autoPrune": "DevPulse の起動時に、古いキャッシュと最近使われていないキャッシュのスナップショットを自動的に削除します。",
+  "config.cache.maxAgeDays": "この日数の間使用されていないキャッシュスナップショットを削除します。",
+  "config.cache.maxSizeMb": "ローカル SQLite キャッシュの圧縮データの最大サイズです。最も長く使われていないスナップショットから削除されます。",
+  "config.analysis.excludePatterns": "行数とファイルの統計から除外する、リポジトリ相対の glob パターンです。除外ファイルだけを変更したコミットもコミット数には含まれます。`**`、`*`、`?` に対応します（例: `**/dist/**`）。"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "devpulse-guide-capture-helper",
+  "displayName": "DevPulse Guide Capture Helper",
+  "description": "Activates DevPulse in the isolated guide-capture profile. Not shipped.",
+  "version": "0.0.1",
+  "publisher": "cellaxon",
+  "private": true,
+  "license": "MIT",
+  "engines": { "vscode": "^1.106.0" },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js"
+}

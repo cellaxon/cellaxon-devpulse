@@ -1,0 +1,17 @@
+{
+  "extension.description": "저장소 데이터를 업로드하지 않고 참여자와 기간별 Git 활동을 로컬에서 시각화하고 비교합니다.",
+  "capabilities.untrusted.description": "작업 영역을 신뢰하기 전에는 Git 분석을 사용할 수 없습니다.",
+  "command.openStatistics": "DevPulse: 저장소 통계 열기",
+  "command.refreshCache": "캐시 목록 새로고침",
+  "command.pruneCache": "오래된 캐시 정리",
+  "command.clearCache": "모든 캐시 삭제",
+  "command.deleteRepositoryCache": "저장소 캐시 삭제",
+  "command.openCacheLocation": "캐시 위치 열기",
+  "view.cache.name": "DevPulse 캐시",
+  "view.cache.welcome": "분석한 저장소의 로컬 SQLite 캐시가 여기에 표시됩니다.\n[저장소 통계 열기](command:cellaxonDevPulse.openRepositoryStatistics)",
+  "config.cache.enabled": "반복 분석을 줄이기 위해 Git 분석 스냅샷을 로컬 SQLite 캐시에 저장합니다. 이 설정을 변경한 후에는 창을 다시 로드해야 합니다.",
+  "config.cache.autoPrune": "DevPulse가 활성화될 때 오래되었거나 최근에 사용하지 않은 캐시 스냅샷을 자동으로 삭제합니다.",
+  "config.cache.maxAgeDays": "이 기간 동안 사용하지 않은 캐시 스냅샷을 삭제합니다.",
+  "config.cache.maxSizeMb": "로컬 SQLite 캐시의 최대 압축 데이터 크기입니다. 가장 오래 사용하지 않은 스냅샷부터 삭제합니다.",
+  "config.analysis.excludePatterns": "줄 및 파일 통계에서 제외할 저장소 기준 glob 패턴입니다. 제외된 파일만 변경한 커밋도 커밋 수에는 포함됩니다. `**`, `*`, `?`를 지원합니다(예: `**/dist/**`)."
+}
