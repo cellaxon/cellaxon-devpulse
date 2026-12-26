@@ -39,7 +39,7 @@ DevPulse is currently tested on Windows desktop. Virtual workspaces such as `vsc
 
 **Installation**
 
-In the Extensions view, search for *CELLAXON DevPulse* and select **Install**.
+In the Extensions view, search for *CELLAXON DevPulse* and select **Install**. It is published on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse) and [Open VSX](https://open-vsx.org/extension/cellaxon/cellaxon-devpulse).
 
 To install from a `.vsix` file instead, select **Views and More Actions** (`…`) at the top of the Extensions view, then **Install from VSIX…**. Reload VS Code if prompted.
 
@@ -150,7 +150,7 @@ Choose a format from the selector in the header, select **Export**, and pick whe
 
 - Reports contain the same values as the screen and list the file patterns excluded from line and file statistics.
 - Markdown and CSV reports include names of directories in your repository, up to two levels deep. Check them before sharing a report outside your team. The PDF report doesn't include them.
-- If you've changed the dates but haven't selected **Apply period** yet, **Export** is disabled so that the report always matches what you see.
+- If you've changed the dates, **Export** is disabled until you select **Apply period** or **Discard changes**, so that the report always matches what you see.
 
 ## Managing the cache
 
@@ -179,7 +179,7 @@ Open Settings (`Ctrl+,`) and search for *CELLAXON DevPulse*.
 
 | Setting | Default | Description |
 |---|---|---|
-| `cellaxonDevPulse.analysis.excludePatterns` | lockfiles, `dist`, `build` | Repository-relative glob patterns excluded from line and file statistics. Commits that only touch excluded files are still counted. Supports `**`, `*`, and `?`, for example `**/dist/**` |
+| `cellaxonDevPulse.analysis.excludePatterns` | `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `dist`, `build` | Repository-relative glob patterns excluded from line and file statistics. Commits that only touch excluded files are still counted. Supports `**`, `*`, and `?`, for example `**/dist/**` |
 | `cellaxonDevPulse.cache.enabled` | `true` | Store analysis results in the local cache and reuse them. Reload the window after changing this |
 | `cellaxonDevPulse.cache.autoPrune` | `true` | Remove old and least recently used cache entries automatically when the extension starts |
 | `cellaxonDevPulse.cache.maxAgeDays` | `30` | Remove cache entries that haven't been used for this many days |
@@ -201,7 +201,7 @@ Open Settings (`Ctrl+,`) and search for *CELLAXON DevPulse*.
 | The graph icon is missing | Check that you are using VS Code 1.106 or later and that the repository appears as a Git repository in **Source Control**. If the sidebar is narrow, use the `…` menu on the repository row or the Command Palette |
 | Repository Statistics doesn't open | Check that Git is installed and the workspace is trusted. Errors appear in the **DevPulse** channel of the Output panel |
 | The first analysis takes a long time | Large histories take a while the first time. Select **Cancel**, then try a shorter period or a larger unit. Later runs use the cache |
-| A message says the unit "supports a maximum analysis period" | The period is too long for the selected unit. Shorten the period or switch to a larger unit, such as week, month, or year |
+| A message says the unit "supports a maximum period" or "supports a maximum analysis period" | The period is too long for the selected unit. Shorten the period or switch to a larger unit, such as week, month, or year |
 | One person appears as several contributors | Add a `.mailmap` to the repository or put those identities in one group |
 | Results differ from earlier versions | Since 0.7.1, periods are based on the author date, and commits that only touch excluded files are now counted. See the extension's changelog for details |
 | A warning says the DevPulse SQLite file is unavailable | DevPulse still works, but this session uses an in-memory cache. Reload the window. If the warning persists, run **Clear All Cache** from the title bar of the **DevPulse Cache** view |

@@ -8,7 +8,7 @@ CELLAXON DevPulse helps you understand how a repository changed over time and wh
 
 ## What you can do
 
-- Analyze repository activity by period, contributor, group, revision scope, and time zone.
+- Analyze repository activity by period, contributor, group, and scope.
 - See which languages and directories changed, for the whole repository or for each contributor or group.
 - Compare contributors and explore trends with charts, heatmaps, and accessible data tables.
 - Export local Markdown, CSV, or two-page PDF reports with an exact weekday-by-hour heatmap and totals.
@@ -23,7 +23,9 @@ Windows desktop is the currently verified environment. Virtual workspaces and `v
 
 ## Install
 
-### Visual Studio Marketplace
+### Visual Studio Marketplace or Open VSX
+
+DevPulse is published on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse) and [Open VSX](https://open-vsx.org/extension/cellaxon/cellaxon-devpulse).
 
 1. Open **Extensions** in Visual Studio Code.
 2. Search for **CELLAXON DevPulse**.
@@ -40,8 +42,8 @@ Windows desktop is the currently verified environment. Virtual workspaces and `v
 
 1. Open a trusted workspace containing a Git repository.
 2. Open **Source Control**.
-3. In the **Repositories** section, select the graph action on the repository row. At narrow widths, choose **DevPulse: Open Repository Statistics** from the repository **...** menu, or run it from the Command Palette.
-4. Choose the contributors, period, time bucket, revision scope, merge policy, and report time zone you want to inspect.
+3. In the **Repositories** section, select the graph icon on the repository row. At narrow widths, choose **DevPulse: Open Repository Statistics** from the repository **...** menu, or run it from the Command Palette.
+4. Choose the contributors, period, unit, scope, and merge option you want to inspect.
 5. Use the chart, heatmap, and table views or export a Markdown, CSV, or PDF report.
 
 Each Git repository is analyzed independently.
@@ -64,11 +66,11 @@ Search for **CELLAXON DevPulse** in Visual Studio Code Settings.
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
-| `cellaxonDevPulse.cache.enabled` | `true` | Reuse compatible local Git-analysis snapshots. |
+| `cellaxonDevPulse.cache.enabled` | `true` | Reuse compatible local Git-analysis snapshots. Reload the window after changing this setting. |
 | `cellaxonDevPulse.cache.autoPrune` | `true` | Automatically remove old and least-recently-used snapshots. |
 | `cellaxonDevPulse.cache.maxAgeDays` | `30` | Set the unused age after which a snapshot can be removed. |
 | `cellaxonDevPulse.cache.maxSizeMb` | `512` | Limit the compressed Git-cache size. |
-| `cellaxonDevPulse.analysis.excludePatterns` | lockfiles, `dist`, `build` | Exclude repository-relative globs (for example `**/dist/**`) from line and file statistics. Commits that only touch excluded files are still counted. |
+| `cellaxonDevPulse.analysis.excludePatterns` | `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `dist`, `build` | Exclude repository-relative globs (for example `**/dist/**`) from line and file statistics. Commits that only touch excluded files are still counted. |
 
 ## Accessibility and languages
 
@@ -86,7 +88,7 @@ Search for **CELLAXON DevPulse** in Visual Studio Code Settings.
 
 ## Current limitations
 
-- Periods and time charts use each commit's author timestamp in the selected report time zone and do not represent attendance or working hours. A commit whose author date is later than its commit date (for example, from clock skew) can be missed at the start of a period.
+- Periods and time charts use each commit's author timestamp in the time zone of the computer running Visual Studio Code and do not represent attendance or working hours. A commit whose author date is later than its commit date (for example, from clock skew) can be missed at the start of a period.
 
 ## Website and license
 
@@ -94,4 +96,4 @@ Search for **CELLAXON DevPulse** in Visual Studio Code Settings.
 - Source code and issue tracker: [github.com/cellaxon/cellaxon-devpulse](https://github.com/cellaxon/cellaxon-devpulse)
 - Product information and company contact: [cellaxon.com](https://cellaxon.com)
 
-Copyright © 2026 CELLAXON Inc. DevPulse is free to use under the MIT License. See the LICENSE file included with the extension. Bundled libraries, icons, and fonts keep their own licenses, listed in THIRD-PARTY-NOTICES.txt.
+Copyright © 2026 CELLAXON Inc. DevPulse is free to use under the MIT License. See the [LICENSE](https://github.com/cellaxon/cellaxon-devpulse/blob/main/LICENSE) file included with the extension. Bundled libraries, icons, and fonts keep their own licenses, listed in [THIRD-PARTY-NOTICES.txt](https://github.com/cellaxon/cellaxon-devpulse/blob/main/THIRD-PARTY-NOTICES.txt).

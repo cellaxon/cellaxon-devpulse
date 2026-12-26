@@ -40,7 +40,7 @@ CELLAXON DevPulse는 VS Code 안에서 Git 저장소의 활동을 기간·참여
 
 **설치**
 
-확장 보기에서 *CELLAXON DevPulse*를 검색해 설치하거나, 내려받은 `.vsix` 파일을 **확장 보기 → `…` → VSIX에서 설치**로 설치합니다. 안내가 나오면 VS Code를 다시 로드합니다.
+확장 보기에서 *CELLAXON DevPulse*를 검색해 설치하거나, 내려받은 `.vsix` 파일을 **확장 보기 → `…` → VSIX에서 설치**로 설치합니다. [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse)와 [Open VSX](https://open-vsx.org/extension/cellaxon/cellaxon-devpulse)에 올라와 있습니다. 안내가 나오면 VS Code를 다시 로드합니다.
 
 ## 통계 화면 열기
 
@@ -178,7 +178,7 @@ CELLAXON DevPulse는 VS Code 안에서 Git 저장소의 활동을 기간·참여
 
 | 설정 | 기본값 | 설명 |
 |---|---|---|
-| `cellaxonDevPulse.analysis.excludePatterns` | 잠금 파일(lockfile), `dist`, `build` | 줄·파일 통계에서 뺄 파일의 경로 패턴(저장소 루트 기준). 제외한 파일만 바꾼 커밋도 커밋 수에는 들어갑니다. `**`, `*`, `?`를 쓸 수 있습니다. 예: `**/dist/**` |
+| `cellaxonDevPulse.analysis.excludePatterns` | `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `dist`, `build` | 줄·파일 통계에서 뺄 파일의 경로 패턴(저장소 루트 기준). 제외한 파일만 바꾼 커밋도 커밋 수에는 들어갑니다. `**`, `*`, `?`를 쓸 수 있습니다. 예: `**/dist/**` |
 | `cellaxonDevPulse.cache.enabled` | `true` | 분석 결과를 로컬 캐시에 저장해 다시 쓸지 여부. 바꾼 뒤에는 창을 다시 로드해야 합니다 |
 | `cellaxonDevPulse.cache.autoPrune` | `true` | 확장이 시작될 때 만든 지 오래되었거나 한동안 쓰지 않은 캐시를 자동으로 정리 |
 | `cellaxonDevPulse.cache.maxAgeDays` | `30` | 이 기간(일) 동안 쓰지 않은 캐시를 정리 |
@@ -200,7 +200,7 @@ CELLAXON DevPulse는 VS Code 안에서 Git 저장소의 활동을 기간·참여
 | 그래프 아이콘이 보이지 않는다 | VS Code가 1.106 이상인지, 저장소가 **소스 제어**의 Git 저장소로 보이는지 확인합니다. 사이드바가 좁으면 저장소 행의 `…` 메뉴를 쓰거나 명령 팔레트에서 실행합니다 |
 | 통계가 열리지 않는다 | Git이 설치되어 있는지, 작업 영역을 신뢰했는지 확인합니다. 출력 패널의 *DevPulse* 채널에서 오류를 볼 수 있습니다 |
 | 첫 분석이 오래 걸린다 | 이력이 긴 저장소는 처음 한 번 시간이 걸립니다. **취소**로 멈춘 뒤 더 짧은 기간이나 더 큰 단위로 다시 시도합니다. 다음부터는 캐시를 씁니다 |
-| "… 단위는 최대 …일 범위까지 분석할 수 있습니다" 안내가 나온다 | 고른 단위로 볼 수 있는 기간을 넘었습니다. 기간을 줄이거나 주·월·연간 단위로 바꿉니다 |
+| "… 단위는 최대 …일까지 설정할 수 있습니다" 또는 "… 단위는 최대 …일 범위까지 분석할 수 있습니다" 안내가 나온다 | 고른 단위로 볼 수 있는 기간을 넘었습니다. 기간을 줄이거나 주·월·연간 단위로 바꿉니다 |
 | 같은 사람이 여러 명으로 보인다 | 저장소에 `.mailmap`을 추가하거나 그 사람들을 한 그룹으로 묶습니다 |
 | 결과가 예전과 다르다 | 0.7.1부터는 커밋을 작성 시각 기준으로 기간에 넣고, 제외한 파일만 바꾼 커밋도 커밋 수에 넣습니다. 확장 정보의 변경 내역에서 자세히 볼 수 있습니다 |
 | "DevPulse SQLite 파일을 열 수 없어 … 메모리 캐시를 사용하고 있습니다" 경고가 나온다 | 기능은 그대로 쓸 수 있지만 이번 세션에서는 캐시가 저장되지 않습니다. 창을 다시 로드하고, 계속되면 **DevPulse 캐시** 보기 제목 줄에서 **모든 캐시 삭제**를 실행합니다 |
