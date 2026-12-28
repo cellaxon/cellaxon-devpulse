@@ -14,7 +14,7 @@ const heading = new RegExp(`^##\\s+${escapeRegExp(manifest.version)}(?:\\s|$)`, 
 assert(heading.test(changelog), `CHANGELOG.md is missing a heading for ${manifest.version}.`)
 assert(manifest.publisher && manifest.publisher !== 'undefined', 'A publisher must be declared.')
 assert(manifest.icon === 'resources/icon.png', 'The Marketplace icon must be resources/icon.png.')
-assert(manifest.homepage === 'https://cellaxon.com', 'The Marketplace homepage must be https://cellaxon.com.')
+assert(manifest.homepage === 'https://cellaxon.com/products/devpulse/', 'The Marketplace homepage must be https://cellaxon.com/products/devpulse/.')
 assert(manifest.repository?.type === 'git' && manifest.repository.url === 'https://github.com/cellaxon/cellaxon-devpulse.git', 'The Marketplace repository must be https://github.com/cellaxon/cellaxon-devpulse.git.')
 assert(manifest.bugs?.url === 'https://github.com/cellaxon/cellaxon-devpulse/issues', 'The Marketplace issue tracker must be https://github.com/cellaxon/cellaxon-devpulse/issues.')
 assert(!/!\[[^\]]*\]\([^)]*\)|<img\b/iu.test(readme), 'README.md must not contain image links.')

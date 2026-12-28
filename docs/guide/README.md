@@ -1,4 +1,4 @@
-# CELLAXON DevPulse User Guide
+# CELLAXON DevPulse help
 
 [한국어](README.ko.md) · [Online version](https://cellaxon.com/products/devpulse/)
 

@@ -1,10 +1,10 @@
 # CELLAXON DevPulse
 
-Local-first Git analytics for Visual Studio Code.
+Local-first Git analytics for VS Code.
 
-CELLAXON DevPulse helps you understand how a repository changed over time and who contributed. Repository statistics and reports stay on your machine. No DevPulse account or application server is required.
+CELLAXON DevPulse helps you understand how a repository changed over time and who contributed. Repository statistics and reports stay on your computer. No DevPulse account or application server is required.
 
-> DevPulse reports observed Git activity. Commit counts, changed lines, and commit times are descriptive signals—not measures of working time, code quality, or individual productivity.
+> DevPulse reports observed Git activity. Commit counts, changed lines, and commit times are descriptive signals, not measures of working time, code quality, or individual productivity.
 
 ## What you can do
 
@@ -15,19 +15,19 @@ CELLAXON DevPulse helps you understand how a repository changed over time and wh
 
 ## Requirements
 
-- Visual Studio Code 1.106 or later
+- VS Code 1.106 or later
 - Git available on `PATH`
-- Visual Studio Code Desktop with a trusted, file-backed workspace
+- VS Code Desktop with a trusted, file-backed workspace
 
-Windows desktop is the currently verified environment. Virtual workspaces and `vscode.dev` are not supported. macOS, Linux, WSL, Remote SSH, and Dev Containers have not yet completed the same release validation.
+Windows desktop is the currently verified environment. Virtual workspaces and `vscode.dev` aren't supported. macOS, Linux, WSL, Remote SSH, and Dev Containers haven't yet completed the same release validation.
 
 ## Install
 
-### Visual Studio Marketplace or Open VSX
+### VS Code Marketplace or Open VSX
 
-DevPulse is published on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse) and [Open VSX](https://open-vsx.org/extension/cellaxon/cellaxon-devpulse).
+DevPulse is published on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=cellaxon.cellaxon-devpulse) and [Open VSX](https://open-vsx.org/extension/cellaxon/cellaxon-devpulse).
 
-1. Open **Extensions** in Visual Studio Code.
+1. Open **Extensions** in VS Code.
 2. Search for **CELLAXON DevPulse**.
 3. Select **Install**.
 
@@ -36,7 +36,7 @@ DevPulse is published on the [Visual Studio Marketplace](https://marketplace.vis
 1. Open **Extensions**.
 2. Open the **...** menu and select **Install from VSIX...**.
 3. Choose the provided `cellaxon-devpulse-<version>.vsix` file.
-4. Reload Visual Studio Code if prompted.
+4. Reload VS Code if prompted.
 
 ## Quick start
 
@@ -48,21 +48,21 @@ DevPulse is published on the [Visual Studio Marketplace](https://marketplace.vis
 
 Each Git repository is analyzed independently.
 
-For step-by-step instructions with screenshots, see the [DevPulse user guide](https://cellaxon.com/products/devpulse/) ([한국어](https://cellaxon.com/ko/products/devpulse/)).
+For step-by-step instructions with screenshots, see the [DevPulse help](https://cellaxon.com/products/devpulse/) ([한국어](https://cellaxon.com/ko/products/devpulse/)).
 
 ## Privacy and local data
 
-- Repository analysis is processed locally. DevPulse does not upload analyzed repository data.
+- Repository analysis is processed locally. DevPulse doesn't upload analyzed repository data.
 - Repository Statistics identifies repositories by name. The full path appears on your screen in the repository picker, the tooltip of a DevPulse Cache entry, some error messages, and the DevPulse output log. After an export, the dashboard shows the full path of the saved file.
-- Markdown, CSV, and PDF reports do not contain the full repository path. The local cache stores it to identify each repository.
+- Markdown, CSV, and PDF reports don't contain the full repository path. The local cache stores it to identify each repository.
 - Exports remain local until you move or share them. Markdown and CSV exports include directory names from the repository, so review them before sharing.
-- To remove stored Git-analysis snapshots, run **Clear All Cache** from the DevPulse Cache view before uninstalling the extension. Visual Studio Code and operating-system backup retention are outside DevPulse control.
+- To remove stored Git-analysis snapshots, run **Clear All Cache** from the DevPulse Cache view before uninstalling the extension. VS Code and operating-system backup retention are outside DevPulse control.
 
 Versions 0.4.0–0.6.0 included an agent activity feature. DevPulse 0.7.0 removed it and automatically deletes the agent metadata those versions stored locally. Original Codex or Claude history was never modified.
 
 ## Settings
 
-Search for **CELLAXON DevPulse** in Visual Studio Code Settings.
+Search for **CELLAXON DevPulse** in VS Code Settings.
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
@@ -82,17 +82,17 @@ Search for **CELLAXON DevPulse** in Visual Studio Code Settings.
 
 | Problem | What to check |
 | --- | --- |
-| Repository Statistics does not open | Confirm that Git is installed, the workspace is trusted and file-backed, and the repository appears in Source Control. |
+| Repository Statistics doesn't open | Confirm that Git is installed, the workspace is trusted and file-backed, and the repository appears in Source Control. |
 | The first analysis is slow | Large Git histories can require significant CPU, memory, disk space, and disk I/O on the first run. Select **Cancel** to stop it, then choose a shorter period. Later runs reuse the local cache. |
-| The local cache cannot be read | Reload the Visual Studio Code window. If the issue continues, run **Clear All Cache** from the DevPulse Cache view. |
+| The local cache can't be read | Reload the VS Code window. If the issue continues, run **Clear All Cache** from the DevPulse Cache view. |
 
 ## Current limitations
 
-- Periods and time charts use each commit's author timestamp in the time zone of the computer running Visual Studio Code and do not represent attendance or working hours. A commit whose author date is later than its commit date (for example, from clock skew) can be missed at the start of a period.
+- Periods and time charts use each commit's author timestamp in the time zone of the computer running VS Code and don't represent attendance or working hours. A commit whose author date is later than its commit date (for example, from clock skew) can be missed at the start of a period.
 
 ## Website and license
 
-- User guide: [cellaxon.com/products/devpulse](https://cellaxon.com/products/devpulse/) ([한국어](https://cellaxon.com/ko/products/devpulse/))
+- Help: [cellaxon.com/products/devpulse](https://cellaxon.com/products/devpulse/) ([한국어](https://cellaxon.com/ko/products/devpulse/))
 - Source code and issue tracker: [github.com/cellaxon/cellaxon-devpulse](https://github.com/cellaxon/cellaxon-devpulse)
 - Product information and company contact: [cellaxon.com](https://cellaxon.com)
 

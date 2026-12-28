@@ -16,7 +16,7 @@
 1. `package.json` version을 결정한다.
 2. `CHANGELOG.md`에 같은 version heading과 날짜를 추가한다.
 3. README, 설정, 제한, 개인정보 문구를 현재 동작과 맞춘다.
-4. icon, homepage, repository/bugs, license, category, keyword, gallery metadata를 검토한다. homepage는 `https://cellaxon.com`, repository와 bugs는 공개 저장소 `https://github.com/cellaxon/cellaxon-devpulse`를 가리킨다.
+4. icon, homepage, repository/bugs, license, category, keyword, gallery metadata를 검토한다. homepage는 `https://cellaxon.com/products/devpulse/`, repository와 bugs는 공개 저장소 `https://github.com/cellaxon/cellaxon-devpulse`를 가리킨다.
 5. 의존성이나 번들 구성이 바뀌었으면 `npm run notices`로 `THIRD-PARTY-NOTICES.txt`를 다시 만들고, 새로 들어온 패키지의 라이선스를 확인한다.
 6. working tree에서 릴리스와 무관한 사용자 변경을 분리한다.
 

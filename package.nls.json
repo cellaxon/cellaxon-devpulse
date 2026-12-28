@@ -1,5 +1,5 @@
 {
-  "extension.description": "Visualize and compare Git activity locally by contributor and time range—without uploading repository data.",
+  "extension.description": "Visualize and compare Git activity locally by contributor and time range, without uploading repository data.",
   "capabilities.untrusted.description": "Git analysis is disabled until the workspace is trusted.",
   "command.openStatistics": "DevPulse: Open Repository Statistics",
   "command.refreshCache": "Refresh Cache List",

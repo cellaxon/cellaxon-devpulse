@@ -27,7 +27,7 @@ describe('extension manifest', () => {
   it('publishes the public website, repository, and issue tracker as Marketplace metadata', async () => {
     const manifest = JSON.parse(await readFile(path.resolve(process.cwd(), 'package.json'), 'utf8')) as ExtensionManifest
 
-    expect(manifest.homepage).toBe('https://cellaxon.com')
+    expect(manifest.homepage).toBe('https://cellaxon.com/products/devpulse/')
     expect(manifest.repository).toEqual({ type: 'git', url: 'https://github.com/cellaxon/cellaxon-devpulse.git' })
     expect(manifest.bugs).toEqual({ url: 'https://github.com/cellaxon/cellaxon-devpulse/issues' })
   })

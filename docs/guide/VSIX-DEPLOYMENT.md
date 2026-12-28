@@ -151,7 +151,7 @@ Release를 만든 뒤 asset의 SHA-256과 `release-verify.json` 값이 같은지
 3. Extension ID `cellaxon.cellaxon-devpulse`와 현재 `package.json` version의 충돌이 없다.
 4. `package.json`의 `license`, `LICENSE`, README의 라이선스 표기가 모두 MIT로 같다.
 5. `release-evidence.json`의 `status`가 `passed`이고 Git commit이 게시 대상과 일치한다.
-6. manifest homepage가 `https://cellaxon.com`이고 repository/bugs가 공개 저장소 `https://github.com/cellaxon/cellaxon-devpulse`를 가리킨다.
+6. manifest homepage가 `https://cellaxon.com/products/devpulse/`이고 repository/bugs가 공개 저장소 `https://github.com/cellaxon/cellaxon-devpulse`를 가리킨다.
 
 인증 후 검증된 VSIX 자체를 게시한다.
 
